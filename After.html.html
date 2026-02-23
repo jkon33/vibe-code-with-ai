@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+.pricing {
+max-width: 320px;
+width: 100%;
+margin: 20px auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: left;
+border-radius: 8px;
+box-sizing: border-box;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+cursor: pointer;
+border-radius: 4px;
+display: inline-block;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="pricing-container"></div>
+
+<script>
+// Reusable pricing card component
+function Card(title, price, features) {
+  var card = document.createElement('div');
+  card.className = 'pricing';
+
+  var heading = document.createElement('h2');
+  heading.className = 'title';
+  heading.textContent = title;
+
+  var priceEl = document.createElement('p');
+  priceEl.className = 'price';
+  priceEl.textContent = price;
+
+  var list = document.createElement('ul');
+  list.className = 'features';
+  (features || []).forEach(function (feature) {
+    var li = document.createElement('li');
+    li.textContent = feature;
+    list.appendChild(li);
+  });
+
+  var button = document.createElement('button');
+  button.className = 'btn';
+  button.textContent = 'Start Trial';
+  button.addEventListener('click', function () {
+    alert('Starting your ' + title + ' trial!');
+  });
+
+  card.appendChild(heading);
+  card.appendChild(priceEl);
+  card.appendChild(list);
+  card.appendChild(button);
+
+  return card;
+}
+
+// Example usage: render one or more cards
+document.addEventListener('DOMContentLoaded', function () {
+  var container = document.getElementById('pricing-container');
+  if (!container) return;
+
+  var basic = Card('Basic Plan', '$9.99 /month', [
+    '1 GB Storage',
+    'Basic Support',
+    'All Core Features'
+  ]);
+
+  container.appendChild(basic);
+});
+</script>
+
+</body>
+</html>
